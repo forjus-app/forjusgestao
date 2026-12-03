@@ -1,3 +1,4 @@
+import { usePeticaoTagLinks } from "@/hooks/usePeticaoTags";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -61,6 +62,7 @@ function useKanbanMembers() {
 
 export default function ServiceRequests() {
   const { data: peticoes } = usePeticoes();
+  const { data: tagLinks } = usePeticaoTagLinks();
   const { data: allMembers } = useKanbanMembers();
   const { data: profile } = useProfile();
   const update = useUpdatePeticao();
@@ -463,6 +465,7 @@ export default function ServiceRequests() {
                           )}
                           <PeticaoCard
                             peticao={p}
+                            tags={tagLinks?.[p.id]}
                             members={members}
                             isDragging={dragId === p.id}
                             onMoveUp={idx > 0 ? () => moveCard(list, idx, -1) : undefined}

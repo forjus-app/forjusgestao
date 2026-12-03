@@ -12,6 +12,7 @@ import { ExternalLink, Loader2, CheckCircle2 } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { PeticaoTagsField } from "./PeticaoTagsField";
 import {
   ACTION_TYPES,
   PETICAO_CHECKLIST,
@@ -189,6 +190,8 @@ export function PeticaoDetailDrawer({ open, onOpenChange, peticao, members, onFi
                 )}
               </div>
             </div>
+
+            {peticao?.id && <PeticaoTagsField peticaoId={peticao.id} />}
 
             <div className="space-y-2">
               <Label>Checklist de documentos</Label>

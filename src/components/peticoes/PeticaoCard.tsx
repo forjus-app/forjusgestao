@@ -1,3 +1,5 @@
+import { DeadlineTagBadges } from "@/components/deadlines/DeadlineTagBadges";
+import type { PeticaoTag } from "@/hooks/usePeticaoTags";
 import { FolderOpen, GripVertical, MoreHorizontal, Trash2, CheckCircle2, Flame, ListChecks, XCircle, ArrowUp, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +17,7 @@ import { PETICAO_STATUSES, checklistProgress, getPeticaoStatus, type Peticao } f
 
 interface Props {
   peticao: Peticao;
+  tags?: PeticaoTag[];
   members: { id: string; name: string }[];
   isDragging?: boolean;
   onOpen: () => void;
@@ -32,6 +35,7 @@ interface Props {
 
 export function PeticaoCard({
   peticao,
+  tags,
   members,
   isDragging,
   onOpen,
@@ -76,6 +80,7 @@ export function PeticaoCard({
                 <Flame className="h-3 w-3" /> Urgente
               </span>
             )}
+            <DeadlineTagBadges tags={tags} max={3} className="mb-1" />
             <p className="text-sm font-medium leading-tight truncate uppercase">
               {peticao.client_name || peticao.title}
             </p>
