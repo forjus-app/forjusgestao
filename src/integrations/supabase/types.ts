@@ -1638,6 +1638,96 @@ export type Database = {
           },
         ]
       }
+      peticao_tag_links: {
+        Row: {
+          created_at: string
+          id: string
+          organization_id: string
+          service_request_id: string
+          tag_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          organization_id?: string
+          service_request_id: string
+          tag_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          organization_id?: string
+          service_request_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "peticao_tag_links_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "peticao_tag_links_service_request_id_fkey"
+            columns: ["service_request_id"]
+            isOneToOne: false
+            referencedRelation: "service_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "peticao_tag_links_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "peticao_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      peticao_tags: {
+        Row: {
+          color: string | null
+          created_at: string
+          id: string
+          member_id: string | null
+          name: string
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color?: string | null
+          created_at?: string
+          id?: string
+          member_id?: string | null
+          name: string
+          organization_id?: string
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          id?: string
+          member_id?: string | null
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "peticao_tags_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "team_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "peticao_tags_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -1696,7 +1786,7 @@ export type Database = {
       service_requests: {
         Row: {
           action_type: string | null
-          assigned_member_id: string
+          assigned_member_id: string | null
           case_description: string
           case_id: string | null
           checklist: NonNullable<Json>
@@ -1725,7 +1815,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           action_type?: string | null
-          assigned_member_id: string
+          assigned_member_id?: string | null
           case_description?: string
           case_id?: string | null
           checklist?: NonNullable<Json>
@@ -1753,7 +1843,7 @@ export type Database = {
         }
         Update: {
           action_type?: string | null
-          assigned_member_id?: string
+          assigned_member_id?: string | null
           case_description?: string
           case_id?: string | null
           checklist?: NonNullable<Json>
