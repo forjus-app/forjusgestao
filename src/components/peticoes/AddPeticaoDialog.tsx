@@ -47,7 +47,7 @@ export function AddPeticaoDialog({ open, onOpenChange, members, defaultMemberId 
       {
         client_name: clientName.trim(),
         action_type: actionType,
-        assigned_member_id: memberId,
+        assigned_member_id: memberId === "__negociacao__" ? null : memberId,
         facts: facts.trim(),
         drive_link: driveLink.trim(),
       },
@@ -95,6 +95,7 @@ export function AddPeticaoDialog({ open, onOpenChange, members, defaultMemberId 
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="__negociacao__">Petições em Negociação</SelectItem>
                     {members.map((m) => (
                       <SelectItem key={m.id} value={m.id}>
                         {m.name}

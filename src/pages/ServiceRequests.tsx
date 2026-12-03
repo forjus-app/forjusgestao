@@ -107,6 +107,11 @@ export default function ServiceRequests() {
 
   const members = (allMembers || []).filter((m) => m.is_active);
   const columnMembers = members.filter((m) => m.show_in_kanban !== false);
+  const NEG = "__negociacao__";
+  const NEG_NAME = "Petições em Negociação";
+  const memberName = (id: string | null | undefined) =>
+    !id || id === NEG ? NEG_NAME : members.find((m) => m.id === id)?.name || "—";
+  const boardColumns = [{ id: NEG, name: NEG_NAME } as (typeof members)[number], ...columnMembers];
   const myMemberId = useMemo(() => {
     if (!profile?.full_name) return null;
     return members.find((m) => m.name.toLowerCase() === profile.full_name!.toLowerCase())?.id ?? null;
@@ -212,11 +217,11 @@ export default function ServiceRequests() {
 
   const confirmTransfer = () => {
     if (!transfer) return;
-    const from = members.find((m) => m.id === transfer.peticao.assigned_member_id)?.name || "—";
-    const to = members.find((m) => m.id === transfer.toId)?.name || "—";
+    const from = memberName(transfer.peticao.assigned_member_id);
+    const to = memberName(transfer.toId);
     update.mutate({
       id: transfer.peticao.id,
-      values: { assigned_member_id: transfer.toId },
+      values: { assigned_member_id: transfer.toId === NEG ? null : transfer.toId },
       logs: [{ eventType: "transfer", description: `Ação transferida de ${from} para ${to}.` }],
     });
     setTransfer(null);
@@ -352,7 +357,7 @@ export default function ServiceRequests() {
         </TabsList>
 
         <TabsContent value="kanban" className="flex-1 mt-0">
-          {columnMembers.length === 0 ? (
+          {false ? (
             <div className="border rounded-lg py-16 text-center space-y-3">
               <p className="text-sm text-muted-foreground">Nenhum responsável exibido no Kanban.</p>
               <Button variant="outline" size="sm" onClick={() => setManageOpen(true)}>
@@ -362,8 +367,8 @@ export default function ServiceRequests() {
           ) : (
             <ScrollArea className="-mx-2">
               <div className="flex gap-3 px-2 pb-4">
-                {columnMembers.map((m) => {
-                  const list = sortList(filteredOpen.filter((p) => p.assigned_member_id === m.id));
+                {boardColumns.map((m) => {
+                  const list = sortList(filteredOpen.filter((p) => (p.assigned_member_id ?? NEG) === m.id));
                   const isOver = dragOver === m.id;
                   const canDrop = !!dragId && dragFrom !== m.id;
                   return (
@@ -488,7 +493,7 @@ export default function ServiceRequests() {
                             }
                             onDragStart={(e) => {
                               setDragId(p.id);
-                              setDragFrom(p.assigned_member_id);
+                              setDragFrom(p.assigned_member_id ?? NEG);
                               e.dataTransfer.effectAllowed = "move";
                               e.dataTransfer.setData("text/plain", p.id);
                             }}
@@ -599,8 +604,8 @@ export default function ServiceRequests() {
             <AlertDialogDescription>
               {transfer &&
                 `Deseja transferir esta ação de ${
-                  members.find((m) => m.id === transfer.peticao.assigned_member_id)?.name || "—"
-                } para ${members.find((m) => m.id === transfer.toId)?.name || "—"}?`}
+                  memberName(transfer.peticao.assigned_member_id)
+                } para ${memberName(transfer.toId)}?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
