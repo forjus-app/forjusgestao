@@ -8,13 +8,6 @@
       "when": 1794855863952,
       "tag": "0000_deadline_responsible_no_case_override",
       "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796319852669,
-      "tag": "0001_peticoes_unassigned_and_tags",
-      "breakpoints": true
     }
   ]
 }
